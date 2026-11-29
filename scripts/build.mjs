@@ -18,7 +18,7 @@ import { join } from 'node:path';
 const root = process.cwd();
 const base =
   process.env.PLUGIN_BASE_URL ||
-  'https://raw.githubusercontent.com/tmfahad39/cursed-bangla-plugins/plugins/';
+  'https://raw.githubusercontent.com/CursedXenxz/cursed-bangla-plugins/plugins/';
 
 // Folder name under plugins/ -> language label shown in the app listing.
 const LANG_BY_FOLDER = {

@@ -8,7 +8,7 @@ only the plugins maintained here, nothing else bundled in.
 Paste this URL into the app:
 
 ```
-https://raw.githubusercontent.com/tmfahad39/cursed-bangla-plugins/plugins/.dist/plugins.min.json
+https://raw.githubusercontent.com/CursedXenxz/cursed-bangla-plugins/plugins/.dist/plugins.min.json
 ```
 
 Steps:
