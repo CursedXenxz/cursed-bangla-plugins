@@ -22,6 +22,7 @@ Steps:
 | Plugin | Site | Language |
 | --- | --- | --- |
 | Golper City | https://golpercity.blogspot.com | বাংলা |
+| Parabaas | https://www.parabaas.com | বাংলা |
 
 ## Adding a new plugin (dev note)
 
