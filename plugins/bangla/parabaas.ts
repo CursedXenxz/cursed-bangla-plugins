@@ -20,28 +20,13 @@ type CheerioAPI = ReturnType<typeof loadCheerio>;
 // "আলোর প্রজাপতি (২, শেষ)". parseNovel groups those parts into chapters;
 // every other article becomes a one-chapter novel.
 //
-// SSL fallback: in Nov 2026 the site renewed its certificate to a DigiCert
-// "GeoTrust G5" chain whose root (DigiCert Global Root G5) is missing from
-// some phones' Android trust stores, so direct fetches throw an
-// SSLHandshakeException ("Trust anchor for certification path not found").
-// When a direct fetch fails at the network level, this plugin retries the
-// same URL through the AllOrigins raw proxy, whose servers trust the chain,
-// and keeps using the proxy for the rest of the session. HTTP error
-// statuses from the site itself (e.g. a real 404) are NOT proxied — they
-// are genuine answers, not connection failures. (Other proxies were tested
-// and rejected: codetabs' fetcher cannot reach this host at all — only
-// Cloudflare 522 errors; corsproxy.io now demands an API key, 401;
-// api.cors.lol answers 429. AllOrigins is the one that works, though it
-// is flaky, hence the retries in request().)
-// Cover images are not proxied: the proxy cannot serve this site's images
-// (also 522 in testing), so covers keep their direct parabaas.com URLs and
-// may not load on an affected phone until the app itself trusts the chain.
+// Note on SSL: in Nov 2026 the site renewed its certificate to a DigiCert
+// "GeoTrust G5" chain whose root is missing from some phones' Android
+// trust stores. LNReDo (lnredo.5+) bundles that root for parabaas.com, so
+// this plugin simply connects directly — no proxy fallback.
 
 const PAGE_SIZE = 40; // the site returns 40 listing items per page
 const ARTICLE_PATH = /^\/article\.php$/;
-
-// Raw-HTML proxy used only when a direct fetch throws (see header note).
-const PROXY_RAW = 'https://api.allorigins.win/raw?url=';
 
 // Every category in the site's own "বিভাগ" menu + category dropdown
 // (search.php). The value is the exact string the site expects in ?cat=.
@@ -126,7 +111,7 @@ class Parabaas implements Plugin.PluginBase {
   name = 'Parabaas';
   icon = 'src/bn/parabaas/icon.png';
   site = 'https://www.parabaas.com';
-  version = '1.1.0';
+  version = '1.2.0';
 
   // Filter `type` values are the serialized FilterTypes strings the app
   // expects ('Picker' = FilterTypes.Picker, 'Text' = FilterTypes.TextInput).
@@ -152,78 +137,14 @@ class Parabaas implements Plugin.PluginBase {
 
   private latestIssue: number | undefined;
 
-  // Sticky: once a direct fetch fails at the network level (e.g. the
-  // phone's trust store rejects the site's SSL chain), every later request
-  // in this session goes straight to the proxy instead of failing first.
-  private useProxy = false;
-
   private async request(url: string) {
-    if (!this.useProxy) {
-      try {
-        const response = await fetchApi(url);
-        if (!response.ok) {
-          throw Object.assign(
-            new Error(`Parabaas: HTTP ${response.status}.`),
-            { status: response.status },
-          );
-        }
-        return response;
-      } catch (error) {
-        // An HTTP status from the site is a real answer — don't proxy it.
-        if ((error as { status?: number })?.status) throw error;
-        // Network-level failure (SSL handshake, DNS, ...): fall back.
-        this.useProxy = true;
-      }
+    const response = await fetchApi(url);
+    if (!response.ok) {
+      throw Object.assign(new Error(`Parabaas: HTTP ${response.status}.`), {
+        status: response.status,
+      });
     }
-    // The proxy passes the caller's User-Agent on to the site, and the
-    // site's host refuses non-browser agents (Cloudflare 522) — so send a
-    // browser UA explicitly instead of relying on fetchApi's default.
-    // The free proxy is also flaky (intermittent 5xx on identical
-    // requests, in bursts), so retry with a short backoff before giving
-    // up: up to 4 attempts, waiting 2s / 5s / 10s between them.
-    const proxiedUrl = PROXY_RAW + encodeURIComponent(url);
-    const init = {
-      headers: {
-        'User-Agent':
-          'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 ' +
-          '(KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36',
-      },
-    };
-    const backoffMs = [2000, 5000, 10000];
-    let proxied: Awaited<ReturnType<typeof fetchApi>> | undefined;
-    let lastError: unknown;
-    for (let attempt = 0; attempt <= backoffMs.length; attempt++) {
-      if (attempt > 0) {
-        await new Promise(resolve =>
-          setTimeout(resolve, backoffMs[attempt - 1]),
-        );
-      }
-      try {
-        proxied = await fetchApi(proxiedUrl, init);
-      } catch (error) {
-        lastError = error;
-        proxied = undefined;
-        continue;
-      }
-      if (proxied.ok) return proxied;
-      // Retry only transient proxy failures (5xx, timeout, rate limit);
-      // other statuses are real answers from the site — stop there.
-      if (
-        proxied.status < 500 &&
-        proxied.status !== 408 &&
-        proxied.status !== 429
-      )
-        break;
-    }
-    if (proxied) {
-      throw Object.assign(
-        new Error(`Parabaas: HTTP ${proxied.status} (via proxy).`),
-        { status: proxied.status },
-      );
-    }
-    throw lastError instanceof Error
-      ? lastError
-      : new Error('Parabaas: proxy request failed.');
+    return response;
   }
 
   private async getHtml(url: string): Promise<CheerioAPI> {
