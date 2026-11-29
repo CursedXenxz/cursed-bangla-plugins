@@ -1,0 +1,1 @@
+{"dependencies":{"cheerio":"^1.0.0"},"description":"Cursed Bangla Plugins - Bangla plugins for LNReader / LNReDo","devDependencies":{"typescript":"^5.7.2"},"license":"MIT","name":"cursed-bangla-plugins","private":true,"scripts":{"build":"node ./scripts/build.mjs"},"type":"commonjs","version":"1.0.0"}

@@ -1,0 +1,38 @@
+# Cursed Bangla Plugins
+
+Bangla plugins for **LNReader / LNReDo**, in a small standalone repository —
+only the plugins maintained here, nothing else bundled in.
+
+## Add this repository in LNReDo
+
+Paste this URL into the app:
+
+```
+https://raw.githubusercontent.com/tmfahad39/cursed-bangla-plugins/plugins/.dist/plugins.min.json
+```
+
+Steps:
+
+1. Open **LNReDo** → **Settings → Repositories**
+2. Add the URL above
+3. Go to **Browse**, enable the **Bangla** language, and install the plugin you want
+
+## Plugins
+
+| Plugin | Site | Language |
+| --- | --- | --- |
+| Golper City | https://golpercity.blogspot.com | বাংলা |
+
+## Adding a new plugin (dev note)
+
+1. Add the source at `plugins/bangla/<plugin-id>.ts`, following the same
+   plugin API as `golpercity.ts` (`popularNovels`, `parseNovel`,
+   `parseChapter`, `searchNovels`, `resolveUrl`; imports from
+   `@libs/fetch`, `@libs/filterInputs`, `@/types/plugin`, `cheerio`).
+2. Put its icon at `public/static/src/bn/<plugin-id>/icon.png` and set the
+   plugin's `icon` field to `src/bn/<plugin-id>/icon.png`.
+3. Push to `main`. The GitHub workflow compiles the plugins and publishes
+   `.dist/plugins.min.json`, the compiled JS and the icons to the `plugins`
+   branch, which is what the URL above serves.
+
+Local build: `npm install && npm run build`

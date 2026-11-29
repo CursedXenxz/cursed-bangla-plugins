@@ -1,0 +1,40 @@
+name: Build plugins
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install and build
+        env:
+          PLUGIN_BASE_URL: https://raw.githubusercontent.com/tmfahad39/cursed-bangla-plugins/plugins/
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+
+      - name: Publish built plugins to the plugins branch
+        run: |
+          mkdir -p /tmp/publish
+          cp -r .dist .js public /tmp/publish/
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan plugins-publish
+          git rm -rf . >/dev/null 2>&1 || true
+          find . -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
+          cp -r /tmp/publish/.dist /tmp/publish/.js /tmp/publish/public .
+          git add .dist .js public
+          git commit -m "Build plugins from ${GITHUB_SHA}"
+          git push --force origin HEAD:plugins
