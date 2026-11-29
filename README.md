@@ -24,6 +24,7 @@ Steps:
 | Golper City | https://golpercity.blogspot.com | বাংলা |
 | Parabaas | https://www.parabaas.com | বাংলা |
 | eBangla Library | https://www.ebanglalibrary.com | বাংলা |
+| Choti Golpo | https://chotigolpo.net | বাংলা |
 
 ## Adding a new plugin (dev note)
 
