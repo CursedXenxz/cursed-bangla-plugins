@@ -20,10 +20,13 @@ type CheerioAPI = ReturnType<typeof loadCheerio>;
 //     <img class="wp-post-image">), 10 per page:
 //       home:     /page/<N>/            (~40 pages)
 //       category: /category/<slug>/page/<N>/   (42 categories)
+//       tag:      /tag/<slug>/page/<N>/        (91 tags)
 //   * Search is the WordPress search: /?s=<term>, paginated the same
 //     way (/page/<N>/?s=<term>); every result is a story post.
-// Category values below are the site's exact category slugs (from its
-// category sitemap); labels are the slugs as the site displays them.
+// Category/tag values below are the site's exact slugs (from its
+// category and tag sitemaps); labels are the slugs as the site
+// displays them. (No Author filter: the site's own /author/<name>/
+// archives are broken — they list only 2 posts and page 2 is a 404.)
 
 const enc = (path: string): string =>
   path.split('/').map(encodeURIComponent).join('/');
@@ -77,10 +80,107 @@ const CATEGORIES: { label: string; value: string }[] = [
   { label: "হিন্দু মুসলিম চটি গল্প", value: "হিন্দু-মুসলিম-চটি-গল্প" },
 ];
 
+
+const TAGS: { label: string; value: string }[] = [
+  { label: 'সব ট্যাগ / All tags', value: '' },
+  { label: "adult choti kahini ma", value: "adult-choti-kahini-ma" },
+  { label: "anal sex story", value: "anal-sex-story" },
+  { label: "apu choti golpo vai bon", value: "apu-choti-golpo-vai-bon" },
+  { label: "bangla choti", value: "bangla-choti" },
+  { label: "bangla choti kahini", value: "bangla-choti-kahini" },
+  { label: "bangla choti sex", value: "bangla-choti-sex" },
+  { label: "bangla incest choti", value: "bangla-incest-choti" },
+  { label: "bengali choti kahani", value: "bengali-choti-kahani" },
+  { label: "bidhoba chodar kahini", value: "bidhoba-chodar-kahini" },
+  { label: "blackmail choti golpo", value: "blackmail-choti-golpo" },
+  { label: "blowjob bangla choti", value: "blowjob-bangla-choti" },
+  { label: "boro dudh choda", value: "boro-dudh-choda" },
+  { label: "boudi pod mara", value: "boudi-pod-mara" },
+  { label: "boudi porokia choti kahini", value: "boudi-porokia-choti-kahini" },
+  { label: "chakor monib er chudachudir kahini", value: "chakor-monib-er-chudachudir-kahini" },
+  { label: "chodon choti", value: "chodon-choti" },
+  { label: "choti golpo live", value: "choti-golpo-live" },
+  { label: "debr vabi panu golpo", value: "debr-vabi-panu-golpo" },
+  { label: "desi choti golpo", value: "desi-choti-golpo" },
+  { label: "desi sex golpo", value: "desi-sex-golpo" },
+  { label: "dual sex kahini", value: "dual-sex-kahini" },
+  { label: "dudh chodar choti golpo", value: "dudh-chodar-choti-golpo" },
+  { label: "erotic sex story", value: "erotic-sex-story" },
+  { label: "ex girlfriend sex story", value: "ex-girlfriend-sex-story" },
+  { label: "family xxx story", value: "family-xxx-story" },
+  { label: "girlfriend choti golpo", value: "girlfriend-choti-golpo" },
+  { label: "group choti golpo", value: "group-choti-golpo" },
+  { label: "hot choti sex", value: "hot-choti-sex" },
+  { label: "husband wife sex choti", value: "husband-wife-sex-choti" },
+  { label: "incest choti", value: "incest-choti" },
+  { label: "indian bengali sex story", value: "indian-bengali-sex-story" },
+  { label: "jouno milon mukh choda", value: "jouno-milon-mukh-choda" },
+  { label: "kajer masir pod mara", value: "kajer-masir-pod-mara" },
+  { label: "kajer mohila ke choda", value: "kajer-mohila-ke-choda" },
+  { label: "kakima choti", value: "kakima-choti" },
+  { label: "kochi voda choda", value: "kochi-voda-choda" },
+  { label: "kolkata bengali choti kahini", value: "kolkata-bengali-choti-kahini" },
+  { label: "kolkta virgin girl choda story", value: "kolkta-virgin-girl-choda-story" },
+  { label: "latest choti hot golpo", value: "latest-choti-hot-golpo" },
+  { label: "lesbian choti kahini bengali", value: "lesbian-choti-kahini-bengali" },
+  { label: "ma chele biye incest choti golpo", value: "ma-chele-biye-incest-choti-golpo" },
+  { label: "ma xxx fuck choti", value: "ma-xxx-fuck-choti" },
+  { label: "maa fuck choti", value: "maa-fuck-choti" },
+  { label: "magi chodar golpo", value: "magi-chodar-golpo" },
+  { label: "malkin o kajer lok choti golpo", value: "malkin-o-kajer-lok-choti-golpo" },
+  { label: "mom son sex story bangla", value: "mom-son-sex-story-bangla" },
+  { label: "nani ke choda", value: "nani-ke-choda" },
+  { label: "new bengali choti", value: "new-bengali-choti" },
+  { label: "new choti kahini", value: "new-choti-kahini" },
+  { label: "new choti list", value: "new-choti-list" },
+  { label: "online choti golpo 2026", value: "online-choti-golpo-2026" },
+  { label: "pacha chodar golpo", value: "pacha-chodar-golpo" },
+  { label: "panu kahini bd", value: "panu-kahini-bd" },
+  { label: "paribarik choti kahini", value: "paribarik-choti-kahini" },
+  { label: "premikar ma hot choti golpo", value: "premikar-ma-hot-choti-golpo" },
+  { label: "sex golpo jor kore chodar", value: "sex-golpo-jor-kore-chodar" },
+  { label: "sex story new", value: "sex-story-new" },
+  { label: "sexy kochi gud", value: "sexy-kochi-gud" },
+  { label: "threesome bangla sex story", value: "threesome-bangla-sex-story" },
+  { label: "toilet e chodar golpo", value: "toilet-e-chodar-golpo" },
+  { label: "virgin girl choda", value: "virgin-girl-choda" },
+  { label: "voda fuck kore choda", value: "voda-fuck-kore-choda" },
+  { label: "wife swap choti story", value: "wife-swap-choti-story" },
+  { label: "xxx bangla choti", value: "xxx-bangla-choti" },
+  { label: "xxx porn story", value: "xxx-porn-story" },
+  { label: "আম্মুকে চোদার গল্প", value: "আম্মুকে-চোদার-গল্প" },
+  { label: "কাকি ভাতিজা চোদাচুদি", value: "কাকি-ভাতিজা-চোদাচুদি" },
+  { label: "কাকিমা পানু কাহিনী by bdsexstory", value: "কাকিমা-পানু-কাহিনী-by-bdsexstory" },
+  { label: "কাকোল্ড সেক্স চটি", value: "কাকোল্ড-সেক্স-চটি" },
+  { label: "কাকোল্ড সেক্স বাংলা চটি", value: "কাকোল্ড-সেক্স-বাংলা-চটি" },
+  { label: "কাকোল্ড সেক্স বাংলা চটি by bdsexstory", value: "কাকোল্ড-সেক্স-বাংলা-চটি-by-bdsexstory" },
+  { label: "খালাতো বোন চটি গল্প", value: "খালাতো-বোন-চটি-গল্প" },
+  { label: "খালাতো বোনের গুদ চুদা", value: "খালাতো-বোনের-গুদ-চুদা" },
+  { label: "গনচোদা চুদির সেক্স স্টোর", value: "গনচোদা-চুদির-সেক্স-স্টোর" },
+  { label: "গার্লফ্রেন্ড বয়ফ্রেন্ড", value: "গার্লফ্রেন্ড-বয়ফ্রেন্ড" },
+  { label: "ছাত্রের মায়ের সাথে পরকী", value: "ছাত্রের-মায়ের-সাথে-পরকী" },
+  { label: "ধারাবাহিক গুদ চোদার সেক্", value: "ধারাবাহিক-গুদ-চোদার-সেক্" },
+  { label: "পাছা চোদার কাহিনী", value: "পাছা-চোদার-কাহিনী" },
+  { label: "পারিবারিক পরকীয়া চটি কা", value: "পারিবারিক-পরকীয়া-চটি-কা" },
+  { label: "পিসিকে চোদার কাহিনী", value: "পিসিকে-চোদার-কাহিনী" },
+  { label: "পোদের ছিদ্রে বীর্যপাত", value: "পোদের-ছিদ্রে-বীর্যপাত" },
+  { label: "বাংলাদেশী নতুন সেক্স কাহ", value: "বাংলাদেশী-নতুন-সেক্স-কাহ" },
+  { label: "বাবা ছেলে মিলে মাকে চোদা", value: "বাবা-ছেলে-মিলে-মাকে-চোদা" },
+  { label: "মা ছেলে ধারাবাহিক চটি গল্", value: "মা-ছেলে-ধারাবাহিক-চটি-গল্" },
+  { label: "মা বোনের গুদ মারা", value: "মা-বোনের-গুদ-মারা" },
+  { label: "মায়ের পুটকির ছ্যাদা চোদ", value: "মায়ের-পুটকির-ছ্যাদা-চোদ" },
+  { label: "মাসিকে চোদার গল্প", value: "মাসিকে-চোদার-গল্প" },
+  { label: "রসালো ভোদায় গাদন", value: "রসালো-ভোদায়-গাদন" },
+  { label: "সত্যি চটি গল্প", value: "সত্যি-চটি-গল্প" },
+  { label: "স্বামী স্ত্রী চোদাচুদির", value: "স্বামী-স্ত্রী-চোদাচুদির" },
+  { label: "হিজাবি মাগীর গুদের চোদার", value: "হিজাবি-মাগীর-গুদের-চোদার" },
+];
+
 type PopularOptions = {
   showLatestNovels?: boolean;
   filters?: {
     category?: { value: string };
+    tag?: { value: string };
   };
 };
 
@@ -89,13 +189,19 @@ class BdSexStory implements Plugin.PluginBase {
   name = 'BD Sex Story';
   icon = 'src/bn/bdsexstory/icon.png';
   site = 'https://bdsexstory.online';
-  version = '1.0.0';
+  version = '1.1.0';
 
   filters = {
     category: {
       label: 'বিভাগ / Category',
       value: '',
       options: CATEGORIES,
+      type: 'Picker',
+    },
+    tag: {
+      label: 'ট্যাগ / Tag',
+      value: '',
+      options: TAGS,
       type: 'Picker',
     },
   } satisfies Filters;
@@ -155,6 +261,10 @@ class BdSexStory implements Plugin.PluginBase {
     pageNo: number,
     options?: PopularOptions,
   ): Promise<Plugin.NovelItem[]> {
+    const tag = options?.filters?.tag?.value || '';
+    if (tag) {
+      return this.listingPage(`tag/${enc(tag)}/`, pageNo);
+    }
     const category = options?.filters?.category?.value || '';
     if (category) {
       return this.listingPage(`category/${enc(category)}/`, pageNo);
