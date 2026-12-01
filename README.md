@@ -25,6 +25,7 @@ Steps:
 | Parabaas | https://www.parabaas.com | বাংলা |
 | eBangla Library | https://www.ebanglalibrary.com | বাংলা |
 | Choti Golpo | https://chotigolpo.net | বাংলা |
+| BD Sex Story | https://bdsexstory.online | বাংলা |
 
 ## Adding a new plugin (dev note)
 
