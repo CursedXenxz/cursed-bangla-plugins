@@ -111,7 +111,7 @@ class Parabaas implements Plugin.PluginBase {
   name = 'Parabaas';
   icon = 'src/bn/parabaas/icon.png';
   site = 'https://www.parabaas.com';
-  version = '1.2.0';
+  version = '1.2.1';
 
   // Filter `type` values are the serialized FilterTypes strings the app
   // expects ('Picker' = FilterTypes.Picker, 'Text' = FilterTypes.TextInput).

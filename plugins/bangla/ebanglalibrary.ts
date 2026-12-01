@@ -231,7 +231,7 @@ class EBanglaLibrary implements Plugin.PluginBase {
   name = 'eBangla Library';
   icon = 'src/bn/ebanglalibrary/icon.png';
   site = 'https://www.ebanglalibrary.com';
-  version = '1.0.0';
+  version = '1.0.1';
 
   // Filter `type` values are the serialized FilterTypes strings the app
   // expects ('Picker' = FilterTypes.Picker, 'Text' = FilterTypes.TextInput).

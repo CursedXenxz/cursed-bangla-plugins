@@ -189,7 +189,7 @@ class BdSexStory implements Plugin.PluginBase {
   name = 'BD Sex Story (18+)';
   icon = 'src/bn/bdsexstory/icon.png';
   site = 'https://bdsexstory.online';
-  version = '1.1.1';
+  version = '1.1.2';
 
   filters = {
     category: {
