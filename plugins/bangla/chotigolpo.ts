@@ -182,10 +182,10 @@ type PopularOptions = {
 
 class ChotiGolpo implements Plugin.PluginBase {
   id = 'chotigolpo';
-  name = 'Choti Golpo';
+  name = 'Choti Golpo (18+)';
   icon = 'src/bn/chotigolpo/icon.png';
   site = 'https://chotigolpo.net';
-  version = '1.0.0';
+  version = '1.0.1';
 
   filters = {
     category: {

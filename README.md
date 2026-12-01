@@ -24,8 +24,9 @@ Steps:
 | Golper City | https://golpercity.blogspot.com | বাংলা |
 | Parabaas | https://www.parabaas.com | বাংলা |
 | eBangla Library | https://www.ebanglalibrary.com | বাংলা |
-| Choti Golpo | https://chotigolpo.net | বাংলা |
-| BD Sex Story | https://bdsexstory.online | বাংলা |
+| Choti Golpo (18+) | https://chotigolpo.net | বাংলা |
+| BD Sex Story (18+) | https://bdsexstory.online | বাংলা |
+| Bangla Choti Kahini (18+) | https://www.banglachotikahinii.com | বাংলা |
 
 ## Adding a new plugin (dev note)
 
