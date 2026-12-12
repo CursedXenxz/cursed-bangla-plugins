@@ -1,7 +1,8 @@
 # Cursed Bangla Plugins
 
-Bangla plugins for **LNReader / LNReDo**, in a small standalone repository —
-only the plugins maintained here, nothing else bundled in.
+Bangla plugins for **LNReader / LNReDo** (plus a fixed WTR-LAB plugin), in
+a small standalone repository — only the plugins maintained here, nothing
+else bundled in.
 
 ## Add this repository in LNReDo
 
@@ -27,14 +28,17 @@ Steps:
 | Choti Golpo (18+) | https://chotigolpo.net | বাংলা |
 | BD Sex Story (18+) | https://bdsexstory.online | বাংলা |
 | Bangla Choti Kahini (18+) | https://www.banglachotikahinii.com | বাংলা |
+| WTR-LAB | https://wtr-lab.com | English |
 
 ## Adding a new plugin (dev note)
 
-1. Add the source at `plugins/bangla/<plugin-id>.ts`, following the same
+1. Add the source at `plugins/bangla/<plugin-id>.ts` (or
+   `plugins/english/<plugin-id>.ts`), following the same
    plugin API as `golpercity.ts` (`popularNovels`, `parseNovel`,
    `parseChapter`, `searchNovels`, `resolveUrl`; imports from
    `@libs/fetch`, `@libs/filterInputs`, `@/types/plugin`, `cheerio`).
-2. Put its icon at `public/static/src/bn/<plugin-id>/icon.png` and set the
+2. Put its icon at `public/static/src/bn/<plugin-id>/icon.png` (or
+   `src/en/…` for English) and set the
    plugin's `icon` field to `src/bn/<plugin-id>/icon.png`.
 3. Push to `main`. The GitHub workflow compiles the plugins and publishes
    `.dist/plugins.min.json`, the compiled JS and the icons to the `plugins`

@@ -23,6 +23,7 @@ const base =
 // Folder name under plugins/ -> language label shown in the app listing.
 const LANG_BY_FOLDER = {
   bangla: 'বাংলা',
+  english: 'English',
 };
 
 rmSync(join(root, '.js'), { recursive: true, force: true });
