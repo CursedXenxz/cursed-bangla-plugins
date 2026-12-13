@@ -14,8 +14,12 @@ import { load as loadCheerio } from 'cheerio';
 //   * Chapter text: POST /api/reader/get {translate:'ai', language:'en',
 //     raw_id, chapter_no} returns a signed content_url; fetching it gives
 //     data.data.body (paragraph strings) and data.data.glossary_data.terms,
-//     where ※<N>⛬ placeholders in the text map to terms[N][0]. Locked
-//     chapters answer with code CHAPTER_LOCKED.
+//     where glossary placeholders in the text map to terms[N][0]. The
+//     placeholder has two terminator forms, ※<N>⛬ and ※<N>〓 (the second
+//     renders like "=" in some reader fonts), occasionally with a
+//     "wtr-lab " prefix; all of them must be resolved or the raw marker
+//     leaks into the reader. Locked chapters answer with code
+//     CHAPTER_LOCKED.
 //
 // Cover images are why this plugin exists. The site hands out cover URLs
 // like https://img.wtr-lab.com/cdn/series/<file>.png?w=600&h=799, but that
@@ -64,7 +68,7 @@ class WtrLab implements Plugin.PluginBase {
   name = 'WTR-LAB';
   icon = 'src/en/wtrlab/icon.png';
   site = 'https://wtr-lab.com';
-  version = '1.0.0';
+  version = '1.0.1';
 
   imageRequestInit = {
     headers: {
@@ -291,7 +295,10 @@ class WtrLab implements Plugin.PluginBase {
     for (const raw of body) {
       if (typeof raw !== 'string') continue;
       const text = raw
-        .replace(/※(\d+)⛬/g, (_m, index) => terms[Number(index)]?.[0] || '')
+        .replace(
+          /(?:wtr-lab\s+)?※(\d+)[⛬〓]/g,
+          (_m, index) => terms[Number(index)]?.[0] || '',
+        )
         .trim();
       if (!text) continue;
       const image = /<img[^>]+src=["']([^"']+)["']/i.exec(text);
