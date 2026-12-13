@@ -11,6 +11,9 @@ import { load as loadCheerio } from 'cheerio';
 //   * Novel page: /en/novel/<raw_id>/<slug>; __NEXT_DATA__ carries
 //     props.pageProps.serie.serie_data plus props.pageProps.tags.
 //     Chapters: GET /api/chapters/<raw_id> returns the full list.
+//     Suggestions: props.pageProps.serie.recommendation is the site's
+//     own related-novels list (12 entries, site order), each with
+//     raw_id/slug/data.title/data.image like the listing rows.
 //   * Chapter text: POST /api/reader/get {translate:'ai', language:'en',
 //     raw_id, chapter_no} returns a signed content_url; fetching it gives
 //     data.data.body (paragraph strings) and data.data.glossary_data.terms,
@@ -68,7 +71,7 @@ class WtrLab implements Plugin.PluginBase {
   name = 'WTR-LAB';
   icon = 'src/en/wtrlab/icon.png';
   site = 'https://wtr-lab.com';
-  version = '1.0.1';
+  version = '1.1.0';
 
   imageRequestInit = {
     headers: {
@@ -200,14 +203,19 @@ class WtrLab implements Plugin.PluginBase {
     return { rawId: Number(match[1]), slug: match[2] };
   }
 
-  async parseNovel(novelPath: string): Promise<Plugin.SourceNovel> {
-    const { rawId, slug } = this.parseNovelPath(novelPath);
-    const path = `en/novel/${rawId}/${slug}`;
+  /** __NEXT_DATA__ pageProps of a novel page. */
+  private async novelPageProps(path: string): Promise<any> {
     const html = await (await this.request(`${this.site}/${path}`)).text();
     const $ = loadCheerio(html);
     const nextData = $('#__NEXT_DATA__').html();
     if (!nextData) throw new Error('WTR-LAB: novel page not found.');
-    const pageProps = JSON.parse(nextData)?.props?.pageProps || {};
+    return JSON.parse(nextData)?.props?.pageProps || {};
+  }
+
+  async parseNovel(novelPath: string): Promise<Plugin.SourceNovel> {
+    const { rawId, slug } = this.parseNovelPath(novelPath);
+    const path = `en/novel/${rawId}/${slug}`;
+    const pageProps = await this.novelPageProps(path);
     const serie: Serie = pageProps.serie?.serie_data || {};
     const tags: { title?: string }[] = pageProps.tags || [];
 
@@ -245,6 +253,32 @@ class WtrLab implements Plugin.PluginBase {
         .join(', '),
       chapters,
     };
+  }
+
+  /**
+   * The site's own related novels (serie.recommendation), in site
+   * order. Empty when the site has none for this novel — the app
+   * falls back to its own suggestions then.
+   */
+  async parseSuggestions(
+    novelPath: string,
+  ): Promise<Plugin.NovelItem[]> {
+    const { rawId, slug } = this.parseNovelPath(novelPath);
+    const pageProps = await this.novelPageProps(
+      `en/novel/${rawId}/${slug}`,
+    );
+    const recommendation = pageProps.serie?.recommendation;
+    if (!Array.isArray(recommendation) || !recommendation.length)
+      return [];
+    const seen = new Set<string>();
+    const related = recommendation.filter((s: Serie) => {
+      if (!s.raw_id || s.raw_id === rawId) return false;
+      const key = `${s.raw_id}/${s.slug}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+    return this.toNovelItems(related);
   }
 
   async parseChapter(chapterPath: string): Promise<string> {

@@ -31,6 +31,8 @@ export declare namespace Plugin {
     version: string;
     popularNovels(pageNo: number): Promise<NovelItem[]>;
     parseNovel(novelPath: string): Promise<SourceNovel>;
+    /** Site's own related/recommended novels, if the source has them. */
+    parseSuggestions?(novelPath: string): Promise<NovelItem[]>;
     parseChapter(chapterPath: string): Promise<string>;
     searchNovels(searchTerm: string, pageNo: number): Promise<NovelItem[]>;
     resolveUrl(path: string): string;
