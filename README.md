@@ -29,6 +29,7 @@ Steps:
 | BD Sex Story (18+) | https://bdsexstory.online | বাংলা |
 | Bangla Choti Kahini (18+) | https://www.banglachotikahinii.com | বাংলা |
 | WTR-LAB | https://wtr-lab.com | English |
+| Free Web Novel | https://freewebnovel.com | English |
 
 ## Adding a new plugin (dev note)
 
