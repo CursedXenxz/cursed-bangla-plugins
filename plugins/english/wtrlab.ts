@@ -71,7 +71,7 @@ class WtrLab implements Plugin.PluginBase {
   name = 'WTR-LAB';
   icon = 'src/en/wtrlab/icon.png';
   site = 'https://wtr-lab.com';
-  version = '1.1.0';
+  version = '1.1.1';
 
   imageRequestInit = {
     headers: {
@@ -81,6 +81,18 @@ class WtrLab implements Plugin.PluginBase {
 
   /** Cover source path -> final signed image URL, for this app session. */
   private coverCache = new Map<string, string>();
+  /** Cover source path -> in-flight resolve, so duplicates share one HEAD. */
+  private coverInFlight = new Map<string, Promise<string>>();
+  /**
+   * Novel path -> pageProps fetched in the last minute. parseNovel and
+   * parseSuggestions both need the same page, and apps commonly call
+   * them back to back — without this, opening one novel hits the site
+   * twice for identical HTML.
+   */
+  private novelPageCache = new Map<
+    string,
+    { at: number; props: Promise<any> }
+  >();
 
   private async request(url: string, init?: unknown) {
     const response = await fetchApi(url, init);
@@ -133,32 +145,52 @@ class WtrLab implements Plugin.PluginBase {
     const src = match[1];
     const cached = this.coverCache.get(src);
     if (cached) return cached;
-    try {
-      const response = await fetchApi(
-        `${this.site}/api/v2/img?src=${encodeURIComponent(src)}`,
-        { method: 'HEAD', headers: { Referer: `${this.site}/` } },
-      );
-      const finalUrl = response.url || '';
-      if (response.ok && /^https:\/\/img\.wtr-lab\.com\//.test(finalUrl)) {
-        this.coverCache.set(src, finalUrl);
-        return finalUrl;
+    const inFlight = this.coverInFlight.get(src);
+    if (inFlight) return inFlight;
+    const resolving = (async (): Promise<string> => {
+      try {
+        const response = await fetchApi(
+          `${this.site}/api/v2/img?src=${encodeURIComponent(src)}`,
+          { method: 'HEAD', headers: { Referer: `${this.site}/` } },
+        );
+        const finalUrl = response.url || '';
+        if (response.ok && /^https:\/\/img\.wtr-lab\.com\//.test(finalUrl)) {
+          this.coverCache.set(src, finalUrl);
+          return finalUrl;
+        }
+      } catch {
+        // Offline or challenged: hand back the site address and let the
+        // app's image loader try (imageRequestInit Referer may be enough).
       }
-    } catch {
-      // Offline or challenged: hand back the site address and let the
-      // app's image loader try (imageRequestInit Referer may be enough).
+      return absolute;
+    })();
+    this.coverInFlight.set(src, resolving);
+    try {
+      return await resolving;
+    } finally {
+      this.coverInFlight.delete(src);
     }
-    return absolute;
   }
 
   private async toNovelItems(series: Serie[]): Promise<Plugin.NovelItem[]> {
     const items = series.filter(s => s.raw_id && s.slug && s.data?.title);
-    return Promise.all(
-      items.map(async s => ({
-        name: cleanText(s.data?.title),
-        path: `en/novel/${s.raw_id}/${s.slug}`,
-        cover: await this.resolveCover(s.data?.image),
-      })),
-    );
+    // Resolve covers two at a time, not all at once: a list page holds
+    // 10-15 novels (12 for suggestions), and firing that many HEAD
+    // requests at the Cloudflare-fronted main site in one burst is
+    // exactly the pattern that gets an IP challenged or blocked.
+    const novels: Plugin.NovelItem[] = [];
+    for (let i = 0; i < items.length; i += 2) {
+      novels.push(
+        ...(await Promise.all(
+          items.slice(i, i + 2).map(async s => ({
+            name: cleanText(s.data?.title),
+            path: `en/novel/${s.raw_id}/${s.slug}`,
+            cover: await this.resolveCover(s.data?.image),
+          })),
+        )),
+      );
+    }
+    return novels;
   }
 
   async popularNovels(
@@ -203,13 +235,24 @@ class WtrLab implements Plugin.PluginBase {
     return { rawId: Number(match[1]), slug: match[2] };
   }
 
-  /** __NEXT_DATA__ pageProps of a novel page. */
-  private async novelPageProps(path: string): Promise<any> {
-    const html = await (await this.request(`${this.site}/${path}`)).text();
-    const $ = loadCheerio(html);
-    const nextData = $('#__NEXT_DATA__').html();
-    if (!nextData) throw new Error('WTR-LAB: novel page not found.');
-    return JSON.parse(nextData)?.props?.pageProps || {};
+  /** __NEXT_DATA__ pageProps of a novel page (cached for a minute). */
+  private novelPageProps(path: string): Promise<any> {
+    const cached = this.novelPageCache.get(path);
+    if (cached && Date.now() - cached.at < 60_000) return cached.props;
+    const props = (async (): Promise<any> => {
+      const html = await (await this.request(`${this.site}/${path}`)).text();
+      const $ = loadCheerio(html);
+      const nextData = $('#__NEXT_DATA__').html();
+      if (!nextData) throw new Error('WTR-LAB: novel page not found.');
+      return JSON.parse(nextData)?.props?.pageProps || {};
+    })();
+    this.novelPageCache.set(path, { at: Date.now(), props });
+    // A failed fetch must not poison the cache for the next minute.
+    props.catch(() => {
+      if (this.novelPageCache.get(path)?.props === props)
+        this.novelPageCache.delete(path);
+    });
+    return props;
   }
 
   async parseNovel(novelPath: string): Promise<Plugin.SourceNovel> {
