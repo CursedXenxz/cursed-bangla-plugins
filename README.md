@@ -1,48 +1,102 @@
 # Cursed Bangla Plugins
 
-Bangla plugins for **LNReader / LNReDo** (plus a fixed WTR-LAB plugin), in
-a small standalone repository — only the plugins maintained here, nothing
-else bundled in.
+[![Build plugins](https://github.com/CursedXenxz/cursed-bangla-plugins/actions/workflows/build.yml/badge.svg)](https://github.com/CursedXenxz/cursed-bangla-plugins/actions/workflows/build.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Plugins](https://img.shields.io/badge/plugins-8-blue.svg)](#plugins)
 
-## Add this repository in LNReDo
+A small, standalone plugin repository for **LNReader**-format novel reader
+apps — built for [Xenxz Novel Reader](https://xznreader.pages.dev) and
+**LNReDo**, and compatible with **LNReader** itself. Only the plugins
+maintained here, nothing else bundled in.
 
-Paste this URL into the app:
+## Installation
+
+Add this repository URL in the app:
 
 ```
 https://raw.githubusercontent.com/CursedXenxz/cursed-bangla-plugins/plugins/.dist/plugins.min.json
 ```
 
-Steps:
+1. Open the app → **Settings → Repositories**
+2. Paste the URL above and add it
+3. Go to **Browse**, enable the **Bangla** (বাংলা) and/or **English**
+   language, and install the plugins you want
 
-1. Open **LNReDo** → **Settings → Repositories**
-2. Add the URL above
-3. Go to **Browse**, enable the **Bangla** language, and install the plugin you want
+> [!NOTE]
+> Some plugins are marked NSFW in code. They only appear in Browse when
+> the app's **NSFW** toggle is turned on (Settings → Repositories / Browse).
 
 ## Plugins
 
-| Plugin | Site | Language |
-| --- | --- | --- |
-| Golper City | https://golpercity.blogspot.com | বাংলা |
-| Parabaas | https://www.parabaas.com | বাংলা |
-| eBangla Library | https://www.ebanglalibrary.com | বাংলা |
-| Choti Golpo | https://chotigolpo.net | বাংলা |
-| BD Sex Story | https://bdsexstory.online | বাংলা |
-| Bangla Choti Kahini | https://www.banglachotikahinii.com | বাংলা |
-| WTR-LAB | https://wtr-lab.com | English |
-| Free Web Novel | https://freewebnovel.com | English |
+### বাংলা (Bangla)
 
-## Adding a new plugin (dev note)
+| | Plugin | Site |
+| --- | --- | --- |
+| <img src="public/static/src/bn/golpercity/icon.png" width="24" height="24" alt=""> | **Golper City** | https://golpercity.blogspot.com |
+| <img src="public/static/src/bn/parabaas/icon.png" width="24" height="24" alt=""> | **Parabaas** | https://www.parabaas.com |
+| <img src="public/static/src/bn/ebanglalibrary/icon.png" width="24" height="24" alt=""> | **eBangla Library** | https://www.ebanglalibrary.com |
+| <img src="public/static/src/bn/chotigolpo/icon.png" width="24" height="24" alt=""> | **Choti Golpo** | https://chotigolpo.net |
+| <img src="public/static/src/bn/bdsexstory/icon.png" width="24" height="24" alt=""> | **BD Sex Story** | https://bdsexstory.online |
+| <img src="public/static/src/bn/banglachotikahinii/icon.png" width="24" height="24" alt=""> | **Bangla Choti Kahini** | https://www.banglachotikahinii.com |
+
+### English
+
+| | Plugin | Site |
+| --- | --- | --- |
+| <img src="public/static/src/en/wtrlab/icon.png" width="24" height="24" alt=""> | **WTR-LAB** | https://wtr-lab.com |
+| <img src="public/static/src/en/freewebnovel/icon.png" width="24" height="24" alt=""> | **Free Web Novel** | https://freewebnovel.com |
+
+## Development
+
+### Repository layout
+
+```
+plugins/bangla/<plugin-id>.ts     Bangla plugin sources
+plugins/english/<plugin-id>.ts    English plugin sources
+public/static/src/bn/<id>/icon.png
+public/static/src/en/<id>/icon.png
+scripts/build.mjs                 compiles plugins + writes the listing
+types/                            plugin API type surface
+```
+
+### Adding a plugin
 
 1. Add the source at `plugins/bangla/<plugin-id>.ts` (or
-   `plugins/english/<plugin-id>.ts`), following the same
-   plugin API as `golpercity.ts` (`popularNovels`, `parseNovel`,
-   `parseChapter`, `searchNovels`, `resolveUrl`; imports from
-   `@libs/fetch`, `@libs/filterInputs`, `@/types/plugin`, `cheerio`).
+   `plugins/english/<plugin-id>.ts`), following the same plugin API as the
+   existing plugins (`popularNovels`, `parseNovel`, `parseChapter`,
+   `searchNovels`, `resolveUrl`; imports from `@libs/fetch`,
+   `@libs/filterInputs`, `@/types/plugin`, `cheerio`). Adult sites also
+   declare `nsfw = true` in the plugin class.
 2. Put its icon at `public/static/src/bn/<plugin-id>/icon.png` (or
-   `src/en/…` for English) and set the
-   plugin's `icon` field to `src/bn/<plugin-id>/icon.png`.
+   `src/en/…` for English) and set the plugin's `icon` field to match.
 3. Push to `main`. The GitHub workflow compiles the plugins and publishes
    `.dist/plugins.min.json`, the compiled JS and the icons to the `plugins`
-   branch, which is what the URL above serves.
+   branch, which is what the installation URL above serves.
 
-Local build: `npm install && npm run build`
+### Local build
+
+```bash
+npm install
+npm run build
+```
+
+This compiles every plugin to `.js/` and writes the repository listing to
+`.dist/plugins.json` / `.dist/plugins.min.json`.
+
+## Reporting a broken plugin
+
+Sites change their layout from time to time, which can break a plugin. If
+one stops working, please
+[open an issue](https://github.com/CursedXenxz/cursed-bangla-plugins/issues)
+with the plugin name and what happens (empty list, error message, wrong
+chapter text, …).
+
+## Disclaimer
+
+These plugins only fetch and display content from third-party websites;
+no content is hosted in this repository. All stories and images belong to
+their respective sites and authors. Use at your own discretion.
+
+## License
+
+[MIT](LICENSE)
