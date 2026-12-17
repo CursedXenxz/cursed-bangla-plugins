@@ -2,7 +2,7 @@
 
 [![Build plugins](https://github.com/CursedXenxz/cursed-bangla-plugins/actions/workflows/build.yml/badge.svg)](https://github.com/CursedXenxz/cursed-bangla-plugins/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Plugins](https://img.shields.io/badge/plugins-8-blue.svg)](#plugins)
+[![Plugins](https://img.shields.io/badge/plugins-9-blue.svg)](#plugins)
 
 A small, standalone plugin repository for **LNReader**-format novel reader
 apps. Only the plugins maintained here, nothing else bundled in.
@@ -48,6 +48,7 @@ https://raw.githubusercontent.com/CursedXenxz/cursed-bangla-plugins/plugins/.dis
 | <img src="public/static/src/bn/golpercity/icon.png" width="24" height="24" alt=""> | **Golper City** | https://golpercity.blogspot.com |
 | <img src="public/static/src/bn/parabaas/icon.png" width="24" height="24" alt=""> | **Parabaas** | https://www.parabaas.com |
 | <img src="public/static/src/bn/ebanglalibrary/icon.png" width="24" height="24" alt=""> | **eBangla Library** | https://www.ebanglalibrary.com |
+| <img src="public/static/src/bn/storymirror/icon.png" width="24" height="24" alt=""> | **StoryMirror** | https://storymirror.com |
 | <img src="public/static/src/bn/chotigolpo/icon.png" width="24" height="24" alt=""> | **Choti Golpo** | https://chotigolpo.net |
 | <img src="public/static/src/bn/bdsexstory/icon.png" width="24" height="24" alt=""> | **BD Sex Story** | https://bdsexstory.online |
 | <img src="public/static/src/bn/banglachotikahinii/icon.png" width="24" height="24" alt=""> | **Bangla Choti Kahini** | https://www.banglachotikahinii.com |
