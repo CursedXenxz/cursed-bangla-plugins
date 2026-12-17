@@ -185,7 +185,10 @@ class ChotiGolpo implements Plugin.PluginBase {
   name = 'Choti Golpo';
   icon = 'src/bn/chotigolpo/icon.png';
   site = 'https://chotigolpo.net';
-  version = '1.0.2';
+  version = '1.0.3';
+  // Adult site: the listing carries this as the nsfw flag (the app
+  // hides NSFW plugins unless its NSFW toggle is on).
+  nsfw = true;
 
   filters = {
     category: {

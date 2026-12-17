@@ -7,7 +7,9 @@
 // 2. Reads id/name/site/version/icon straight out of each plugin class and
 //    writes the listing the app consumes: .dist/plugins.json (pretty) and
 //    .dist/plugins.min.json (minified), in the same field shape LNReader
-//    expects: { id, name, site, lang, version, url, iconUrl }.
+//    expects: { id, name, site, lang, version, url, iconUrl }, plus
+//    "nsfw": true for plugins whose class declares `nsfw = true` (adult
+//    sites; the app hides those unless its NSFW toggle is on).
 //
 // PLUGIN_BASE_URL is the raw-content base of the published `plugins`
 // branch, used to build the absolute url / iconUrl entries.
@@ -48,6 +50,7 @@ for (const folder of readdirSync(join(root, 'plugins')).sort()) {
     const jsRel = `.js/plugins/${folder}/${name}.js`;
     if (!existsSync(join(root, jsRel))) throw new Error(`Missing compiled ${jsRel}`);
     const icon = field(src, 'icon'); // e.g. src/bn/golpercity/icon.png
+    const nsfw = /^\s*nsfw\s*=\s*true\s*;/m.test(src);
     listing.push({
       id: field(src, 'id'),
       name: field(src, 'name'),
@@ -56,6 +59,7 @@ for (const folder of readdirSync(join(root, 'plugins')).sort()) {
       version: field(src, 'version'),
       url: `${base}${jsRel}`,
       iconUrl: `${base}public/static/${icon}`,
+      ...(nsfw ? { nsfw: true } : {}),
     });
   }
 }

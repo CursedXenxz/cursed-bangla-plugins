@@ -189,7 +189,10 @@ class BdSexStory implements Plugin.PluginBase {
   name = 'BD Sex Story';
   icon = 'src/bn/bdsexstory/icon.png';
   site = 'https://bdsexstory.online';
-  version = '1.1.3';
+  version = '1.1.4';
+  // Adult site: the listing carries this as the nsfw flag (the app
+  // hides NSFW plugins unless its NSFW toggle is on).
+  nsfw = true;
 
   filters = {
     category: {

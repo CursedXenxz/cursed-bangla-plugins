@@ -72,7 +72,10 @@ class BanglaChotiKahini implements Plugin.PluginBase {
   name = 'Bangla Choti Kahini';
   icon = 'src/bn/banglachotikahinii/icon.png';
   site = 'https://www.banglachotikahinii.com';
-  version = '1.0.1';
+  version = '1.0.2';
+  // Adult site: the listing carries this as the nsfw flag (the app
+  // hides NSFW plugins unless its NSFW toggle is on).
+  nsfw = true;
 
   filters = {
     category: {

@@ -46,6 +46,8 @@ export declare namespace Plugin {
     icon: string;
     site: string;
     version: string;
+    /** Adult site: emitted as "nsfw": true in the listing. */
+    nsfw?: boolean;
     filters?: Filters;
     pluginSettings?: Record<
       string,
