@@ -5,9 +5,22 @@
 [![Plugins](https://img.shields.io/badge/plugins-8-blue.svg)](#plugins)
 
 A small, standalone plugin repository for **LNReader**-format novel reader
-apps — built for [Xenxz Novel Reader](https://xznreader.pages.dev) and
-**LNReDo**, and compatible with **LNReader** itself. Only the plugins
-maintained here, nothing else bundled in.
+apps. Only the plugins maintained here, nothing else bundled in.
+
+## Supported apps
+
+These plugins work in any app that uses the LNReader plugin format:
+
+- **[Xenxz Novel Reader](https://xznreader.pages.dev)** — a novel reader
+  with text-to-speech listening, themes, trackers and plugin support.
+  Download the APK from the website. This repository is pre-added in the
+  app, so its plugins are ready to install from Browse.
+- **[LNReDo](https://github.com/CursedXenxz/lnreader)** — a fork of
+  LNReader with Bangla language support, AI translation and extra TTS
+  options. Add this repository manually (see below).
+- **[LNReader](https://github.com/LNReader/lnreader)** — the original
+  open-source novel reader the plugin format comes from. Add this
+  repository manually (see below).
 
 ## Installation
 
