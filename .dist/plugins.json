@@ -1,0 +1,86 @@
+[
+  {
+    "id": "banglachotikahinii",
+    "name": "Bangla Choti Kahini",
+    "site": "https://www.banglachotikahinii.com",
+    "lang": "বাংলা",
+    "version": "1.0.2",
+    "url": "https://raw.githubusercontent.com/CursedXenxz/cursed-bangla-plugins/plugins/.js/plugins/bangla/banglachotikahinii.js",
+    "iconUrl": "https://raw.githubusercontent.com/CursedXenxz/cursed-bangla-plugins/plugins/public/static/src/bn/banglachotikahinii/icon.png",
+    "nsfw": true
+  },
+  {
+    "id": "bdsexstory",
+    "name": "BD Sex Story",
+    "site": "https://bdsexstory.online",
+    "lang": "বাংলা",
+    "version": "1.1.4",
+    "url": "https://raw.githubusercontent.com/CursedXenxz/cursed-bangla-plugins/plugins/.js/plugins/bangla/bdsexstory.js",
+    "iconUrl": "https://raw.githubusercontent.com/CursedXenxz/cursed-bangla-plugins/plugins/public/static/src/bn/bdsexstory/icon.png",
+    "nsfw": true
+  },
+  {
+    "id": "chotigolpo",
+    "name": "Choti Golpo",
+    "site": "https://chotigolpo.net",
+    "lang": "বাংলা",
+    "version": "1.0.3",
+    "url": "https://raw.githubusercontent.com/CursedXenxz/cursed-bangla-plugins/plugins/.js/plugins/bangla/chotigolpo.js",
+    "iconUrl": "https://raw.githubusercontent.com/CursedXenxz/cursed-bangla-plugins/plugins/public/static/src/bn/chotigolpo/icon.png",
+    "nsfw": true
+  },
+  {
+    "id": "ebanglalibrary",
+    "name": "eBangla Library",
+    "site": "https://www.ebanglalibrary.com",
+    "lang": "বাংলা",
+    "version": "1.0.1",
+    "url": "https://raw.githubusercontent.com/CursedXenxz/cursed-bangla-plugins/plugins/.js/plugins/bangla/ebanglalibrary.js",
+    "iconUrl": "https://raw.githubusercontent.com/CursedXenxz/cursed-bangla-plugins/plugins/public/static/src/bn/ebanglalibrary/icon.png"
+  },
+  {
+    "id": "golpercity",
+    "name": "Golper City",
+    "site": "https://golpercity.blogspot.com",
+    "lang": "বাংলা",
+    "version": "1.0.1",
+    "url": "https://raw.githubusercontent.com/CursedXenxz/cursed-bangla-plugins/plugins/.js/plugins/bangla/golpercity.js",
+    "iconUrl": "https://raw.githubusercontent.com/CursedXenxz/cursed-bangla-plugins/plugins/public/static/src/bn/golpercity/icon.png"
+  },
+  {
+    "id": "parabaas",
+    "name": "Parabaas",
+    "site": "https://www.parabaas.com",
+    "lang": "বাংলা",
+    "version": "1.2.1",
+    "url": "https://raw.githubusercontent.com/CursedXenxz/cursed-bangla-plugins/plugins/.js/plugins/bangla/parabaas.js",
+    "iconUrl": "https://raw.githubusercontent.com/CursedXenxz/cursed-bangla-plugins/plugins/public/static/src/bn/parabaas/icon.png"
+  },
+  {
+    "id": "storymirror",
+    "name": "StoryMirror",
+    "site": "https://storymirror.com",
+    "lang": "বাংলা",
+    "version": "1.0.0",
+    "url": "https://raw.githubusercontent.com/CursedXenxz/cursed-bangla-plugins/plugins/.js/plugins/bangla/storymirror.js",
+    "iconUrl": "https://raw.githubusercontent.com/CursedXenxz/cursed-bangla-plugins/plugins/public/static/src/bn/storymirror/icon.png"
+  },
+  {
+    "id": "freewebnovel",
+    "name": "Free Web Novel",
+    "site": "https://freewebnovel.com/",
+    "lang": "English",
+    "version": "1.1.0",
+    "url": "https://raw.githubusercontent.com/CursedXenxz/cursed-bangla-plugins/plugins/.js/plugins/english/freewebnovel.js",
+    "iconUrl": "https://raw.githubusercontent.com/CursedXenxz/cursed-bangla-plugins/plugins/public/static/src/en/freewebnovel/icon.png"
+  },
+  {
+    "id": "wtrlab",
+    "name": "WTR-LAB",
+    "site": "https://wtr-lab.com",
+    "lang": "English",
+    "version": "1.1.1",
+    "url": "https://raw.githubusercontent.com/CursedXenxz/cursed-bangla-plugins/plugins/.js/plugins/english/wtrlab.js",
+    "iconUrl": "https://raw.githubusercontent.com/CursedXenxz/cursed-bangla-plugins/plugins/public/static/src/en/wtrlab/icon.png"
+  }
+]
