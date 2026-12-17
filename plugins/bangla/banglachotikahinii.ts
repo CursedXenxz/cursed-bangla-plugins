@@ -69,10 +69,10 @@ type PopularOptions = {
 
 class BanglaChotiKahini implements Plugin.PluginBase {
   id = 'banglachotikahinii';
-  name = 'Bangla Choti Kahini (18+)';
+  name = 'Bangla Choti Kahini';
   icon = 'src/bn/banglachotikahinii/icon.png';
   site = 'https://www.banglachotikahinii.com';
-  version = '1.0.0';
+  version = '1.0.1';
 
   filters = {
     category: {

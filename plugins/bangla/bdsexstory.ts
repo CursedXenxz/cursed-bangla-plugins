@@ -186,10 +186,10 @@ type PopularOptions = {
 
 class BdSexStory implements Plugin.PluginBase {
   id = 'bdsexstory';
-  name = 'BD Sex Story (18+)';
+  name = 'BD Sex Story';
   icon = 'src/bn/bdsexstory/icon.png';
   site = 'https://bdsexstory.online';
-  version = '1.1.2';
+  version = '1.1.3';
 
   filters = {
     category: {
