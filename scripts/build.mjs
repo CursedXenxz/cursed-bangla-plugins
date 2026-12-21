@@ -25,6 +25,9 @@ const base =
 // Folder name under plugins/ -> language label shown in the app listing.
 const LANG_BY_FOLDER = {
   bangla: 'বাংলা',
+  // Same label the official LNReader plugin repo uses for its
+  // chinese folder, so these plugins share its language toggle.
+  chinese: '中文, 汉语, 漢語',
   english: 'English',
 };
 

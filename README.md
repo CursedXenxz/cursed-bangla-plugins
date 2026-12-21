@@ -2,9 +2,9 @@
 
 [![Build plugins](https://github.com/CursedXenxz/cursed-bangla-plugins/actions/workflows/build.yml/badge.svg)](https://github.com/CursedXenxz/cursed-bangla-plugins/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Plugins](https://img.shields.io/badge/plugins-9-blue.svg)](#plugins)
+[![Plugins](https://img.shields.io/badge/plugins-10-blue.svg)](#plugins)
 
-Bangla & English novel plugins for **Xenxz Novel Reader** and **LNReDo**.
+Bangla, English & Chinese novel plugins for **Xenxz Novel Reader** and **LNReDo**.
 Only the plugins maintained here, nothing else bundled in.
 
 ## Supported apps
@@ -29,8 +29,8 @@ https://raw.githubusercontent.com/CursedXenxz/cursed-bangla-plugins/plugins/.dis
 
 1. Open the app → **Settings → Repositories**
 2. Paste the URL above and add it
-3. Go to **Browse**, enable the **Bangla** (বাংলা) and/or **English**
-   language, and install the plugins you want
+3. Go to **Browse**, enable the **Bangla** (বাংলা), **English** and/or
+   **Chinese** (中文, 汉语, 漢語) language, and install the plugins you want
 
 > [!NOTE]
 > Some plugins are marked NSFW in code. They only appear in Browse when
@@ -57,6 +57,12 @@ https://raw.githubusercontent.com/CursedXenxz/cursed-bangla-plugins/plugins/.dis
 | <img src="public/static/src/en/wtrlab/icon.png" width="24" height="24" alt=""> | **WTR-LAB** | https://wtr-lab.com |
 | <img src="public/static/src/en/freewebnovel/icon.png" width="24" height="24" alt=""> | **Free Web Novel** | https://freewebnovel.com |
 
+### 中文 (Chinese)
+
+| | Plugin | Site |
+| --- | --- | --- |
+| <img src="public/static/src/cn/69shuba/icon.png" width="24" height="24" alt=""> | **69书吧** | https://www.69shuba.com |
+
 ## Development
 
 ### Repository layout
@@ -64,8 +70,10 @@ https://raw.githubusercontent.com/CursedXenxz/cursed-bangla-plugins/plugins/.dis
 ```
 plugins/bangla/<plugin-id>.ts     Bangla plugin sources
 plugins/english/<plugin-id>.ts    English plugin sources
+plugins/chinese/<plugin-id>.ts    Chinese plugin sources
 public/static/src/bn/<id>/icon.png
 public/static/src/en/<id>/icon.png
+public/static/src/cn/<id>/icon.png
 scripts/build.mjs                 compiles plugins + writes the listing
 types/                            plugin API type surface
 ```
@@ -73,13 +81,15 @@ types/                            plugin API type surface
 ### Adding a plugin
 
 1. Add the source at `plugins/bangla/<plugin-id>.ts` (or
-   `plugins/english/<plugin-id>.ts`), following the same plugin API as the
+   `plugins/english/<plugin-id>.ts`, `plugins/chinese/<plugin-id>.ts`),
+   following the same plugin API as the
    existing plugins (`popularNovels`, `parseNovel`, `parseChapter`,
    `searchNovels`, `resolveUrl`; imports from `@libs/fetch`,
    `@libs/filterInputs`, `@/types/plugin`, `cheerio`). Adult sites also
    declare `nsfw = true` in the plugin class.
 2. Put its icon at `public/static/src/bn/<plugin-id>/icon.png` (or
-   `src/en/…` for English) and set the plugin's `icon` field to match.
+   `src/en/…` for English, `src/cn/…` for Chinese) and set the plugin's
+   `icon` field to match.
 3. Push to `main`. The GitHub workflow compiles the plugins and publishes
    `.dist/plugins.min.json`, the compiled JS and the icons to the `plugins`
    branch, which is what the installation URL above serves.

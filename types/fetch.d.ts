@@ -4,7 +4,7 @@
 export interface FetchInit {
   method?: string;
   headers?: Record<string, string>;
-  body?: string;
+  body?: string | FormData | ArrayBuffer | Uint8Array;
 }
 export declare function fetchApi(
   url: string,
@@ -17,8 +17,11 @@ export declare function fetchApi(
   headers?: { get(name: string): string | null };
   json(): Promise<unknown>;
   text(): Promise<string>;
+  arrayBuffer(): Promise<ArrayBuffer>;
 }>;
 export declare function fetchText(
   url: string,
   options?: FetchInit,
+  /** Response charset for non-UTF-8 sites, e.g. 'gbk'. */
+  encoding?: string,
 ): Promise<string>;
