@@ -82,7 +82,7 @@ class LotmReader implements Plugin.PluginBase {
   name = 'Lord of the Mysteries';
   icon = 'src/en/lotmreader/icon.png';
   site = 'https://beyonder.pages.dev';
-  version = '1.0.1';
+  version = '1.0.2';
 
   imageRequestInit = {
     headers: {
@@ -340,7 +340,11 @@ class LotmReader implements Plugin.PluginBase {
     article.find('figure').each((_, el) => {
       const caption = clean($(el).find('figcaption').first().text());
       $(el).find('figcaption').remove();
-      if (caption) $(el).after(`<p><em>${caption}</em></p>`);
+      if (caption) {
+        const paragraph = $('<p></p>');
+        paragraph.append($('<em></em>').text(caption));
+        $(el).after(paragraph);
+      }
     });
     article.find('a').each((_, el) => {
       $(el).replaceWith($(el).html() || '');
