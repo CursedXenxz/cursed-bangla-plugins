@@ -3,8 +3,8 @@ import { Plugin } from '@/types/plugin';
 import { NovelStatus } from '@libs/novelStatus';
 import { load as loadCheerio } from 'cheerio';
 
-// LOTM Reader (beyonder.pages.dev) — fan reader site for Lord of the
-// Mysteries and Circle of Inevitability.
+// Lord of the Mysteries (beyonder.pages.dev) — fan reader site for the
+// novel and its sequel, Circle of Inevitability.
 // How the site is organised (verified live 2026-12-23):
 //   * Only two books exist: /book/lotm/ and /book/coi/. Each book page
 //     is prerendered HTML with cover, title, author, synopsis and the
@@ -79,10 +79,10 @@ const clean = (text?: string): string =>
 
 class LotmReader implements Plugin.PluginBase {
   id = 'lotmreader';
-  name = 'LOTM Reader';
+  name = 'Lord of the Mysteries';
   icon = 'src/en/lotmreader/icon.png';
   site = 'https://beyonder.pages.dev';
-  version = '1.0.0';
+  version = '1.0.1';
 
   imageRequestInit = {
     headers: {
@@ -111,8 +111,8 @@ class LotmReader implements Plugin.PluginBase {
       throw Object.assign(
         new Error(
           challenged
-            ? 'LOTM Reader: Cloudflare is blocking requests. Open the plugin in WebView, solve the check, then try again.'
-            : `LOTM Reader: HTTP ${response.status}.`,
+            ? 'Lord of the Mysteries: Cloudflare is blocking requests. Open the plugin in WebView, solve the check, then try again.'
+            : `Lord of the Mysteries: HTTP ${response.status}.`,
         ),
         { status: response.status },
       );
@@ -129,7 +129,7 @@ class LotmReader implements Plugin.PluginBase {
         await this.request(`${this.site}/book/${slug}/`)
       ).text();
       if (!text.includes('/read/'))
-        throw new Error('LOTM Reader: book page not found.');
+        throw new Error('Lord of the Mysteries: book page not found.');
       return text;
     })();
     this.bookPageCache.set(slug, { at: Date.now(), html });
@@ -194,7 +194,7 @@ class LotmReader implements Plugin.PluginBase {
     const book =
       match &&
       BOOKS.find(b => b.slug === match[1] && b.translation === match[2]);
-    if (!book) throw new Error('LOTM Reader: invalid novel address.');
+    if (!book) throw new Error('Lord of the Mysteries: invalid novel address.');
     return book;
   }
 
@@ -242,7 +242,7 @@ class LotmReader implements Plugin.PluginBase {
     });
     chapters.sort((a, b) => (a.chapterNumber || 0) - (b.chapterNumber || 0));
     if (!chapters.length)
-      throw new Error('LOTM Reader: no chapters were found.');
+      throw new Error('Lord of the Mysteries: no chapters were found.');
 
     return {
       name: book.name,
@@ -267,10 +267,10 @@ class LotmReader implements Plugin.PluginBase {
     const match = /read\/(lotm|coi)\/(webnovel|oldtl)\/(\d+)/.exec(
       chapterPath,
     );
-    if (!match) throw new Error('LOTM Reader: invalid chapter address.');
+    if (!match) throw new Error('Lord of the Mysteries: invalid chapter address.');
     const [, slug, translation, number] = match;
     if (slug === 'coi' && translation === 'oldtl')
-      throw new Error('LOTM Reader: invalid chapter address.');
+      throw new Error('Lord of the Mysteries: invalid chapter address.');
 
     const html = await (
       await this.request(
@@ -280,7 +280,7 @@ class LotmReader implements Plugin.PluginBase {
     const $ = loadCheerio(html);
     const article = $('article.chapter-content').first();
     if (!article.length)
-      throw new Error('LOTM Reader: chapter content was not found.');
+      throw new Error('Lord of the Mysteries: chapter content was not found.');
 
     // Site chrome that can appear inside the article, plus the
     // chapter title (the reader shows its own) and footnote
@@ -370,7 +370,7 @@ class LotmReader implements Plugin.PluginBase {
           .join('\n');
     }
     if (clean(article.text()).length < 100)
-      throw new Error('LOTM Reader: chapter content was empty.');
+      throw new Error('Lord of the Mysteries: chapter content was empty.');
     return content;
   }
 
@@ -381,7 +381,7 @@ class LotmReader implements Plugin.PluginBase {
     if (novel) return `${this.site}/book/${novel[1]}/`;
     const url = new URL(path, `${this.site}/`);
     if (url.origin !== this.site)
-      throw new Error('LOTM Reader: invalid page address.');
+      throw new Error('Lord of the Mysteries: invalid page address.');
     return url.href;
   }
 }

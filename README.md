@@ -56,7 +56,7 @@ https://raw.githubusercontent.com/CursedXenxz/cursed-bangla-plugins/plugins/.dis
 | --- | --- | --- |
 | <img src="public/static/src/en/wtrlab/icon.png" width="24" height="24" alt=""> | **WTR-LAB** | https://wtr-lab.com |
 | <img src="public/static/src/en/freewebnovel/icon.png" width="24" height="24" alt=""> | **Free Web Novel** | https://freewebnovel.com |
-| <img src="public/static/src/en/lotmreader/icon.png" width="24" height="24" alt=""> | **LOTM Reader** | https://beyonder.pages.dev |
+| <img src="public/static/src/en/lotmreader/icon.png" width="24" height="24" alt=""> | **Lord of the Mysteries** | https://beyonder.pages.dev |
 
 ### 中文 (Chinese)
 
