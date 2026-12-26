@@ -69,7 +69,7 @@ class OrvReader implements Plugin.PluginBase {
   name = "Omniscient Reader's Viewpoint";
   icon = 'src/en/orvreader/icon.png';
   site = 'https://orv.pages.dev';
-  version = '1.0.1';
+  version = '1.0.2';
 
   imageRequestInit = {
     headers: {
@@ -84,18 +84,25 @@ class OrvReader implements Plugin.PluginBase {
    */
   private pageCache = new Map<string, { at: number; text: Promise<string> }>();
 
-  private async request(url: string) {
+  private async request(url: string, notFoundMessage?: string) {
     const response = await fetchApi(url);
     const challenged =
       response.headers?.get?.('cf-mitigated') === 'challenge' ||
       response.status === 403 ||
       response.status === 503;
     if (!response.ok) {
+      // Only a confirmed 404 is "not found"; temporary failures
+      // (429, 503, Cloudflare) keep their retry / WebView guidance
+      // instead of looking like a removed novel.
       throw Object.assign(
         new Error(
-          challenged
-            ? "Omniscient Reader's Viewpoint: Cloudflare is blocking requests. Open the plugin in WebView, solve the check, then try again."
-            : `Omniscient Reader's Viewpoint: HTTP ${response.status}.`,
+          response.status === 404 && notFoundMessage
+            ? notFoundMessage
+            : challenged
+              ? "Omniscient Reader's Viewpoint: Cloudflare is blocking requests. Open the plugin in WebView, solve the check, then try again."
+              : response.status === 429
+                ? "Omniscient Reader's Viewpoint: too many requests (429). Please try again later."
+                : `Omniscient Reader's Viewpoint: HTTP ${response.status}.`,
         ),
         { status: response.status },
       );
@@ -104,15 +111,16 @@ class OrvReader implements Plugin.PluginBase {
   }
 
   /** Response text of a site URL (cached for a minute). */
-  private pageText(url: string): Promise<string> {
-    const cached = this.pageCache.get(url);
+  private pageText(url: string, notFoundMessage?: string): Promise<string> {
+    const key = notFoundMessage ? `${url}#${notFoundMessage}` : url;
+    const cached = this.pageCache.get(key);
     if (cached && Date.now() - cached.at < 60_000) return cached.text;
     const text = (async (): Promise<string> =>
-      (await this.request(url)).text())();
-    this.pageCache.set(url, { at: Date.now(), text });
+      (await this.request(url, notFoundMessage)).text())();
+    this.pageCache.set(key, { at: Date.now(), text });
     // A failed fetch must not poison the cache for the next minute.
     text.catch(() => {
-      if (this.pageCache.get(url)?.text === text) this.pageCache.delete(url);
+      if (this.pageCache.get(key)?.text === text) this.pageCache.delete(key);
     });
     return text;
   }
@@ -177,27 +185,35 @@ class OrvReader implements Plugin.PluginBase {
   async parseNovel(novelPath: string): Promise<Plugin.SourceNovel> {
     const book = this.parseNovelPath(novelPath);
     const $ = loadCheerio(
-      await this.pageText(`${this.site}/stories/${book.slug}/`),
+      await this.pageText(
+        `${this.site}/stories/${book.slug}/`,
+        "Omniscient Reader's Viewpoint: novel was not found.",
+      ),
     );
     const summary = clean($('.synopsis p').first().text());
 
     // Chapter list from the site's own meta JSON: index + 1 is the
     // chapter number used in the read address (the sequel starts at
-    // index 552, i.e. chapter 553).
-    let entries: { index: number; title: string }[] = [];
+    // index 552, i.e. chapter 553). Fetch failures keep their own
+    // classification (only a confirmed 404 is "not found");
+    // malformed JSON is an invalid response, not a removed novel.
+    const chapterListText = await this.pageText(
+      `${this.site}/meta/${book.slug}.json`,
+      "Omniscient Reader's Viewpoint: chapter list was not found.",
+    );
+    let entries: { index: number; title: string }[];
     try {
-      entries = JSON.parse(
-        await this.pageText(`${this.site}/meta/${book.slug}.json`),
-      );
+      entries = JSON.parse(chapterListText);
     } catch {
       throw new Error(
-        "Omniscient Reader's Viewpoint: chapter list was not found.",
+        "Omniscient Reader's Viewpoint: invalid chapter list response.",
       );
     }
-    const chapters: Plugin.ChapterItem[] = (Array.isArray(entries)
-      ? entries
-      : []
-    )
+    if (!Array.isArray(entries))
+      throw new Error(
+        "Omniscient Reader's Viewpoint: invalid chapter list response.",
+      );
+    const chapters: Plugin.ChapterItem[] = entries
       .filter(e => typeof e?.index === 'number' && e?.title)
       .map(e => ({
         name: clean(e.title),
@@ -254,7 +270,12 @@ class OrvReader implements Plugin.PluginBase {
     const [, slug, number] = match;
     const chapterUrl = `${this.site}/stories/${slug}/read/ch_${number}`;
 
-    const html = await (await this.request(chapterUrl)).text();
+    const html = await (
+      await this.request(
+        chapterUrl,
+        "Omniscient Reader's Viewpoint: chapter was not found.",
+      )
+    ).text();
     const $ = loadCheerio(html);
     const article = $('article.orv_main').first();
     if (!article.length)
