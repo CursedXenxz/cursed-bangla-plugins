@@ -69,7 +69,7 @@ class OrvReader implements Plugin.PluginBase {
   name = "Omniscient Reader's Viewpoint";
   icon = 'src/en/orvreader/icon.png';
   site = 'https://orv.pages.dev';
-  version = '1.0.0';
+  version = '1.0.1';
 
   imageRequestInit = {
     headers: {
@@ -210,13 +210,31 @@ class OrvReader implements Plugin.PluginBase {
         "Omniscient Reader's Viewpoint: no chapters were found.",
       );
 
+    // Author/status from the site's meta JSON so they cannot go
+    // stale (e.g. the sequel completing); hardcoded values are
+    // only a fallback if that file fails.
+    let author = 'Sing Shong';
+    let status = book.status;
+    try {
+      const meta = JSON.parse(
+        await this.pageText(`${this.site}/meta/${book.slug}_meta.json`),
+      );
+      if (meta?.author) author = clean(meta.author);
+      if (/complet/i.test(meta?.status || ''))
+        status = NovelStatus.Completed;
+      else if (/ongoing/i.test(meta?.status || ''))
+        status = NovelStatus.Ongoing;
+    } catch {
+      // Keep the fallbacks.
+    }
+
     return {
       name: book.name,
       path: `stories/${book.slug}`,
       cover: await this.coverFor(book),
       summary,
-      author: 'Sing Shong',
-      status: book.status,
+      author,
+      status,
       chapters,
     };
   }
