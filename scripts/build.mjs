@@ -37,9 +37,13 @@ rmSync(join(root, '.dist'), { recursive: true, force: true });
 execFileSync('npx', ['tsc', '--project', 'tsconfig.json'], { stdio: 'inherit' });
 
 const field = (src, name) => {
-  const m = src.match(new RegExp(`^\\s*${name}\\s*=\\s*'([^']+)'`, 'm'));
+  // Single- or double-quoted (double quotes allow apostrophes in
+  // names like "Omniscient Reader's Viewpoint").
+  const m = src.match(
+    new RegExp(`^\\s*${name}\\s*=\\s*(?:'([^']+)'|"([^"]+)")`, 'm'),
+  );
   if (!m) throw new Error(`Could not find field "${name}" in plugin source`);
-  return m[1];
+  return m[1] ?? m[2];
 };
 
 const listing = [];

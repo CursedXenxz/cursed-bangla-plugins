@@ -2,7 +2,7 @@
 
 [![Build plugins](https://github.com/CursedXenxz/cursed-bangla-plugins/actions/workflows/build.yml/badge.svg)](https://github.com/CursedXenxz/cursed-bangla-plugins/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Plugins](https://img.shields.io/badge/plugins-11-blue.svg)](#plugins)
+[![Plugins](https://img.shields.io/badge/plugins-12-blue.svg)](#plugins)
 
 Bangla, English & Chinese novel plugins for **Xenxz Novel Reader** and **LNReDo**.
 Only the plugins maintained here, nothing else bundled in.
@@ -57,6 +57,7 @@ https://raw.githubusercontent.com/CursedXenxz/cursed-bangla-plugins/plugins/.dis
 | <img src="public/static/src/en/wtrlab/icon.png" width="24" height="24" alt=""> | **WTR-LAB** | https://wtr-lab.com |
 | <img src="public/static/src/en/freewebnovel/icon.png" width="24" height="24" alt=""> | **Free Web Novel** | https://freewebnovel.com |
 | <img src="public/static/src/en/lotmreader/icon.png" width="24" height="24" alt=""> | **Lord of the Mysteries** | https://beyonder.pages.dev |
+| <img src="public/static/src/en/orvreader/icon.png" width="24" height="24" alt=""> | **Omniscient Reader's Viewpoint** | https://orv.pages.dev |
 
 ### 中文 (Chinese)
 
